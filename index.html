@@ -4,124 +4,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARSANY | A Little Christmas Magic</title>
+<title>A Little Christmas Magic | Arsany</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --gold: #d8b66a;
-  --light-gold: #f5dfa0;
-  --deep: #061b17;
-  --cream: #f5eddb;
+  --gold: #e9c77b;
+  --cream: #f8eedb;
+  --red: #8d1018;
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
+
+html { scroll-behavior: smooth; }
 
 body {
-  min-height: 100vh;
-  overflow-x: hidden;
-  background:
-    radial-gradient(ellipse at center, #123b30 0%, #071e19 55%, #020b09 100%);
+  background: #030303;
   color: var(--cream);
   font-family: 'Montserrat', sans-serif;
-  text-align: center;
+  overflow-x: hidden;
 }
 
-/* BACKGROUND CRYSTALS & STARS */
+/* BLACK CRYSTAL BACKGROUND */
 
-.crystal-background {
+.background {
   position: fixed;
   inset: 0;
+  z-index: -2;
   overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, #171717 0%, #090909 48%, #020202 100%);
 }
 
-.bg-crystal {
+.crystal {
   position: absolute;
   width: var(--size);
-  height: calc(var(--size) * 1.15);
-  left: var(--x);
-  top: var(--y);
-
+  height: calc(var(--size) * 1.12);
   clip-path: polygon(
-    50% 0%,
-    93% 25%,
-    93% 75%,
-    50% 100%,
-    7% 75%,
-    7% 25%
+    25% 0%, 75% 0%, 100% 50%,
+    75% 100%, 25% 100%, 0% 50%
   );
-
-  background: linear-gradient(
-    135deg,
-    #101315 0%,
-    #303538 18%,
-    #080a0b 42%,
-    #202527 65%,
-    #050607 100%
-  );
-
+  background:
+    linear-gradient(135deg,
+      rgba(95,95,95,.28) 0%,
+      rgba(35,35,35,.8) 25%,
+      rgba(5,5,5,.98) 58%,
+      rgba(50,50,50,.55) 100%);
   opacity: var(--opacity);
+  filter: drop-shadow(0 0 9px rgba(255,255,255,.08));
   animation: crystalGlow var(--duration) ease-in-out infinite alternate;
-  animation-delay: var(--delay);
 }
 
-.bg-crystal::before {
+/* Faceted crystal shine */
+
+.crystal::before {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(145deg,
-      transparent 0 48%,
-      #aeb5b522 49%,
-      transparent 51%),
-    linear-gradient(35deg,
-      transparent 0 48%,
-      #ffffff18 49%,
-      transparent 51%);
+  clip-path: polygon(25% 0, 75% 0, 50% 50%);
+  background: linear-gradient(
+    145deg,
+    rgba(180,180,180,.25),
+    rgba(30,30,30,.05)
+  );
 }
 
-.bg-star {
+.crystal::after {
+  content: "";
   position: absolute;
-  left: var(--x);
-  top: var(--y);
-  color: #f5dfa0;
-  font-size: var(--size);
-  text-shadow:
-    0 0 7px #f5dfa0,
-    0 0 15px #d8b66a;
-  animation: starShine var(--duration) ease-in-out infinite;
-  animation-delay: var(--delay);
+  inset: 0;
+  clip-path: polygon(0 50%, 25% 100%, 50% 50%, 25% 0);
+  background: linear-gradient(
+    45deg,
+    rgba(100,100,100,.17),
+    transparent
+  );
 }
 
 @keyframes crystalGlow {
   from {
-    opacity: .12;
-    filter: brightness(.7);
-    transform: translateY(0);
+    filter: brightness(.65) drop-shadow(0 0 5px rgba(255,255,255,.03));
   }
   to {
-    opacity: .32;
-    filter: brightness(1.3);
-    transform: translateY(-8px);
+    filter: brightness(1.25) drop-shadow(0 0 12px rgba(255,255,255,.12));
   }
 }
 
-@keyframes starShine {
+/* GOLD STAR EMOJIS */
+
+.star {
+  position: absolute;
+  color: #f5d889;
+  font-family: Arial, sans-serif;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  text-shadow:
+    0 0 5px rgba(255,215,130,.8),
+    0 0 13px rgba(255,190,80,.45);
+  animation: twinkle var(--duration) ease-in-out infinite;
+}
+
+@keyframes twinkle {
   0%, 100% {
-    opacity: .25;
-    transform: scale(.75) rotate(0deg);
+    opacity: .45;
+    transform: scale(.85) rotate(-8deg);
   }
   50% {
     opacity: 1;
-    transform: scale(1.25) rotate(15deg);
+    transform: scale(1.15) rotate(8deg);
   }
 }
 
@@ -129,190 +127,257 @@ body {
 
 .snow {
   position: fixed;
-  top: -10px;
-  color: white;
+  top: -15px;
+  color: rgba(255,255,255,.7);
+  z-index: 4;
   pointer-events: none;
-  z-index: 1;
   animation: snowfall linear infinite;
-  opacity: .8;
 }
 
 @keyframes snowfall {
   to {
-    transform: translateY(110vh) translateX(25px);
+    transform: translateY(110vh) translateX(35px);
   }
 }
 
 /* MAIN CONTENT */
 
 main {
-  position: relative;
-  z-index: 2;
-  width: min(100%, 760px);
-  min-height: 100vh;
+  width: 100%;
+  max-width: 1000px;
   margin: auto;
-  padding: 45px 22px 55px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  padding: 30px 20px 70px;
+  text-align: center;
+  position: relative;
 }
 
 .top-label {
+  margin-top: 35px;
   color: var(--gold);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 5px;
-  margin-bottom: 17px;
+  text-transform: uppercase;
+  animation: fadeUp 1.5s ease both;
 }
 
 h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(42px, 10vw, 70px);
-  font-weight: 500;
-  letter-spacing: 2px;
-  color: var(--light-gold);
-  text-shadow: 0 0 25px #d8b66a44;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 11vw, 105px);
+  color: var(--gold);
+  font-weight: 400;
+  margin: 20px 0 5px;
+  text-shadow: 0 0 30px rgba(233,199,123,.2);
+  animation: fadeUp 1.7s ease both;
 }
 
 .subtitle {
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: #d8cba9;
-  margin-top: 8px;
-  margin-bottom: 30px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(17px, 3vw, 23px);
+  letter-spacing: 3px;
+  color: #d6c5a5;
+  margin-bottom: 35px;
+}
+
+.gold-line {
+  width: 100px;
+  height: 1px;
+  background: var(--gold);
+  margin: 25px auto;
+  box-shadow: 0 0 10px var(--gold);
 }
 
 /* CHRISTMAS TREE */
 
-.tree-frame {
-  width: min(78vw, 330px);
-  height: 390px;
-  border: 1px solid #d8b66a88;
-  padding: 7px;
-  border-radius: 170px 170px 12px 12px;
-  box-shadow: 0 0 35px #d8b66a22;
-  overflow: hidden;
+.tree-section {
+  margin: 35px auto 70px;
+  max-width: 520px;
   position: relative;
+  animation: fadeUp 2s ease both;
+}
+
+.tree-frame {
+  padding: 8px;
+  border: 1px solid rgba(233,199,123,.7);
+  box-shadow: 0 0 30px rgba(233,199,123,.12);
+  background: rgba(0,0,0,.65);
 }
 
 .tree-frame img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 165px 165px 8px 8px;
+  display: block;
+  height: auto;
 }
 
-.intro {
-  margin-top: 24px;
-  color: #d9d0b9;
+.tree-caption {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 22px;
-  font-style: italic;
+  font-size: 21px;
+  color: var(--gold);
+  margin-top: 20px;
+  letter-spacing: 2px;
 }
 
-.gold-line {
-  width: 75px;
-  height: 1px;
-  background: var(--gold);
-  margin: 22px auto;
-  opacity: .7;
-}
+/* MUSIC */
 
-/* SANTA BUTTON */
-
-.santa-button {
-  margin-top: 18px;
-  padding: 15px 25px;
-  border: 1px solid var(--gold);
+.music-box {
+  width: fit-content;
+  max-width: 100%;
+  margin: 35px auto 60px;
+  padding: 15px 22px;
+  border: 1px solid rgba(233,199,123,.45);
   border-radius: 40px;
-  background: linear-gradient(135deg, #173d30, #09221b);
-  color: var(--light-gold);
-  letter-spacing: 1px;
-  font-size: 11px;
-  transition: .3s;
-  box-shadow: 0 0 20px #d8b66a18;
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255,255,255,.035);
 }
 
-.santa-button:hover {
-  background: #214c3a;
-  box-shadow: 0 0 25px #d8b66a44;
+.music-button {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 30px;
+  padding: 10px 19px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: .3s;
+}
+
+.music-button:hover {
+  background: var(--gold);
+  color: #111;
+}
+
+.music-note {
+  color: #c9b78d;
+  font-size: 12px;
+}
+
+/* SANTA AND REINDEER */
+
+.santa-section {
+  margin: 70px auto;
+  max-width: 650px;
+}
+
+.section-title {
+  font-family: 'Great Vibes', cursive;
+  color: var(--gold);
+  font-size: clamp(40px, 8vw, 65px);
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  color: #c9bda9;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.santa-frame {
+  border: 1px solid rgba(233,199,123,.65);
+  padding: 8px;
+  background: rgba(0,0,0,.65);
+  box-shadow: 0 0 35px rgba(233,199,123,.12);
+  overflow: hidden;
+}
+
+.santa-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.reveal-button {
+  margin-top: 30px;
+  padding: 15px 32px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, #3a080b, #120707);
+  color: var(--gold);
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.reveal-button:hover {
+  background: var(--gold);
+  color: #160d07;
+  box-shadow: 0 0 25px rgba(233,199,123,.35);
   transform: translateY(-3px);
 }
 
 /* MESSAGE */
 
-.hidden {
-  display: none !important;
+.message {
+  display: none;
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 35px 25px;
+  border: 1px solid rgba(233,199,123,.4);
+  background: linear-gradient(145deg, rgba(45,20,15,.9), rgba(8,8,8,.95));
+  animation: fadeUp 1s ease both;
 }
 
-#message {
-  width: min(100%, 560px);
-  margin: 35px auto 0;
-  padding: 30px 24px;
-  border: 1px solid #d8b66a77;
-  background: linear-gradient(145deg, #102b22ee, #061610ee);
-  box-shadow: 0 0 40px #0008;
-  animation: appear 1s ease both;
-}
+.message.show { display: block; }
 
-.message-kicker {
-  font-size: 10px;
-  letter-spacing: 4px;
+.message h2 {
+  font-family: 'Great Vibes', cursive;
   color: var(--gold);
-  margin-bottom: 18px;
-}
-
-.message-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 35px;
-  font-weight: 500;
-  color: var(--light-gold);
+  font-size: 48px;
+  font-weight: 400;
   margin-bottom: 20px;
 }
 
-.message-text {
+.message p {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 21px;
+  font-size: 22px;
   line-height: 1.8;
-  color: #eee5d2;
+  color: #eee1ce;
 }
 
 .signature {
   margin-top: 25px;
   color: var(--gold);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 24px;
-  font-style: italic;
+  font-family: 'Great Vibes', cursive;
+  font-size: 35px;
 }
 
-.music-link {
+/* OCEAN EYES */
+
+.song-link {
   display: inline-block;
   margin-top: 25px;
-  padding: 12px 20px;
-  border: 1px solid #d8b66a88;
-  border-radius: 30px;
+  color: var(--gold);
   text-decoration: none;
-  color: var(--light-gold);
-  font-size: 10px;
+  border-bottom: 1px solid rgba(233,199,123,.5);
+  padding-bottom: 5px;
+  font-size: 12px;
   letter-spacing: 1px;
-  transition: .3s;
 }
 
-.music-link:hover {
-  background: #d8b66a22;
-}
+.song-link:hover { color: white; }
 
-.footer {
-  margin-top: 45px;
-  font-size: 9px;
+/* FOOTER */
+
+footer {
+  margin-top: 80px;
+  padding: 25px 10px;
+  border-top: 1px solid rgba(233,199,123,.2);
+  color: #928574;
+  font-size: 10px;
   letter-spacing: 3px;
-  color: #a99d7e;
+  line-height: 2;
 }
 
-@keyframes appear {
+footer span { color: var(--gold); }
+
+/* ANIMATION */
+
+@keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(25px);
   }
   to {
     opacity: 1;
@@ -320,187 +385,317 @@ h1 {
   }
 }
 
-@media (max-width: 480px) {
-  main {
-    padding-top: 35px;
-  }
+/* MOBILE */
 
-  .tree-frame {
-    height: 350px;
+@media(max-width:600px) {
+  main { padding: 20px 14px 50px; }
+  .tree-section { max-width: 100%; }
+  .music-box {
+    flex-direction: column;
+    border-radius: 20px;
   }
-
-  .message-text {
-    font-size: 19px;
-  }
+  .message { padding: 25px 18px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- ALWAYS VISIBLE BACKGROUND -->
-<div class="crystal-background" id="crystalBackground"></div>
+<div class="background" id="background"></div>
 
 <main>
 
-  <div class="top-label">A LITTLE CHRISTMAS MAGIC</div>
+  <div class="top-label">A LITTLE MAGIC FOR YOU</div>
 
   <h1>Merry Christmas</h1>
 
-  <div class="subtitle">A SPECIAL EDITION FOR ARSANY</div>
-
-  <div class="tree-frame">
-    <img src="christmas-tree.jpg" alt="Christmas tree">
-  </div>
-
-  <p class="intro">
-    Some little moments deserve a little magic...
+  <p class="subtitle">
+    A season of wonder, warmth & little surprises
   </p>
 
   <div class="gold-line"></div>
 
-  <button class="santa-button" onclick="showMessage()">
-    🎅 A MESSAGE FROM SANTA & HIS REINDEER 🦌
-  </button>
+  <!-- YOUR CHRISTMAS TREE IMAGE -->
 
-  <div id="message" class="hidden">
+  <section class="tree-section">
+    <div class="tree-frame">
+      <img
+        src="christmas-tree.jpg"
+        alt="Christmas Tree"
+      >
+    </div>
 
-    <div class="message-kicker">A NOTE JUST FOR YOU</div>
+    <div class="tree-caption">
+      May your days sparkle ✨
+    </div>
+  </section>
 
-    <h2 class="message-title">Dear Arsany,</h2>
+  <!-- MUSIC -->
 
-    <p class="message-text">
-      May this Christmas bring you peaceful moments,
-      beautiful surprises, and countless reasons to smile.
+  <div class="music-box">
+    <button
+      class="music-button"
+      id="musicButton"
+      onclick="toggleMusic()"
+    >
+      ♫ Play Christmas Music
+    </button>
 
-      <br><br>
+    <span class="music-note">
+      A little melody for the season
+    </span>
+  </div>
 
-      I hope the coming days are filled with new adventures,
-      good memories, and little things that make life brighter.
+  <!-- YOUR SANTA AND REINDEER IMAGE -->
 
-      <br><br>
+  <section class="santa-section">
 
-      Keep believing in yourself, keep dreaming big,
-      and never underestimate how far you can go.
+    <h2 class="section-title">
+      A Special Delivery
+    </h2>
 
-      <br><br>
-
-      Wishing you a season as special as the moments
-      that make it worth remembering.
+    <p class="section-subtitle">
+      FROM THE NORTH POLE, WITH A LITTLE MAGIC
     </p>
 
-    <div class="signature">Merry Christmas ✨</div>
+    <div class="santa-frame">
+      <img
+        src="santa-reindeer.jpg"
+        alt="Santa Claus and his reindeer"
+      >
+    </div>
 
-    <a class="music-link"
-       href="https://www.youtube.com/results?search_query=Billie+Eilish+Ocean+Eyes"
-       target="_blank"
-       rel="noopener">
-       ♪ A LITTLE MUSIC FOR THE MOMENT
+    <button
+      class="reveal-button"
+      onclick="revealMessage()"
+    >
+      OPEN YOUR CHRISTMAS SURPRISE ✨
+    </button>
+
+  </section>
+
+  <!-- HIDDEN MESSAGE -->
+
+  <section class="message" id="message">
+
+    <h2>Dear Arsany...</h2>
+
+    <p>
+      Some moments deserve a little extra magic,
+      and some people deserve a little extra happiness.
+      <br><br>
+
+      Wishing you a Christmas filled with beautiful
+      surprises, peaceful moments, new adventures,
+      and reasons to smile.
+      <br><br>
+
+      May the coming days bring you closer to
+      everything you've been dreaming of.
+      <br><br>
+
+      Keep believing in yourself, keep exploring,
+      and never lose that spark.
+    </p>
+
+    <div class="signature">
+      Merry Christmas ✨
+    </div>
+
+    <a
+      class="song-link"
+      href="https://www.youtube.com/results?search_query=Billie+Eilish+Ocean+Eyes"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      A LITTLE SONG FOR THE MOMENT — OCEAN EYES ♡
     </a>
 
-  </div>
+  </section>
 
-  <div class="footer">
-    MADE WITH A LITTLE MAGIC · CHRISTMAS 2027
-  </div>
+  <footer>
+    MADE WITH A LITTLE MAGIC
+    <br>
+    <span>ARSANY EDITION · CHRISTMAS 2027</span>
+  </footer>
 
 </main>
 
 <script>
 
-/* CREATE BLACK HEXAGONAL CRYSTALS */
+/* CREATE BLACK CRYSTALS */
 
-const background = document.getElementById("crystalBackground");
+const background = document.getElementById('background');
 
-const crystals = [
-  ["5%", "12%", "85px", ".25", "8s", "0s"],
-  ["78%", "8%", "110px", ".22", "10s", "2s"],
-  ["88%", "43%", "75px", ".2", "9s", "1s"],
-  ["8%", "65%", "115px", ".24", "11s", "3s"],
-  ["70%", "78%", "95px", ".2", "8s", "1s"],
-  ["42%", "4%", "65px", ".16", "9s", "2s"],
-  ["25%", "88%", "75px", ".2", "10s", "4s"],
-  ["52%", "55%", "90px", ".12", "12s", "1s"],
-  ["95%", "90%", "65px", ".18", "9s", "2s"],
-  ["3%", "35%", "60px", ".2", "10s", "3s"]
-];
+for (let i = 0; i < 48; i++) {
+  const crystal = document.createElement('div');
 
-crystals.forEach(c => {
-  const crystal = document.createElement("div");
-  crystal.className = "bg-crystal";
+  crystal.className = 'crystal';
 
-  crystal.style.setProperty("--x", c[0]);
-  crystal.style.setProperty("--y", c[1]);
-  crystal.style.setProperty("--size", c[2]);
-  crystal.style.setProperty("--opacity", c[3]);
-  crystal.style.setProperty("--duration", c[4]);
-  crystal.style.setProperty("--delay", c[5]);
+  const size = 45 + Math.random() * 65;
+
+  crystal.style.setProperty('--size', size + 'px');
+  crystal.style.setProperty('--opacity', 0.25 + Math.random() * 0.45);
+  crystal.style.setProperty('--duration', (3 + Math.random() * 5) + 's');
+
+  crystal.style.left = Math.random() * 100 + '%';
+  crystal.style.top = Math.random() * 100 + '%';
 
   background.appendChild(crystal);
-});
+}
 
-/* CREATE GOLDEN STARS */
+/* GOLD STAR EMOJIS */
 
-const starPositions = [
-  ["15%", "20%", "20px"],
-  ["85%", "20%", "17px"],
-  ["72%", "35%", "23px"],
-  ["20%", "52%", "16px"],
-  ["92%", "68%", "20px"],
-  ["45%", "80%", "18px"],
-  ["8%", "88%", "22px"],
-  ["58%", "18%", "15px"],
-  ["35%", "35%", "17px"],
-  ["80%", "90%", "21px"],
-  ["48%", "65%", "19px"],
-  ["10%", "40%", "14px"],
-  ["65%", "55%", "18px"],
-  ["30%", "10%", "16px"],
-  ["90%", "10%", "19px"]
-];
+for (let i = 0; i < 55; i++) {
+  const star = document.createElement('span');
 
-starPositions.forEach((s, i) => {
-  const star = document.createElement("span");
-  star.className = "bg-star";
-  star.textContent = "⭐";
+  star.className = 'star';
+  star.textContent = '⭐';
 
-  star.style.setProperty("--x", s[0]);
-  star.style.setProperty("--y", s[1]);
-  star.style.setProperty("--size", s[2]);
-  star.style.setProperty("--duration", (2 + Math.random() * 3) + "s");
-  star.style.setProperty("--delay", (i * .3) + "s");
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.fontSize = (9 + Math.random() * 13) + 'px';
+  star.style.setProperty('--duration', (2 + Math.random() * 4) + 's');
+  star.style.animationDelay = Math.random() * 4 + 's';
 
   background.appendChild(star);
-});
+}
 
-/* SNOWFALL */
+/* FALLING SNOW */
 
-for (let i = 0; i < 35; i++) {
-  const snow = document.createElement("span");
+for (let i = 0; i < 30; i++) {
+  const snow = document.createElement('div');
 
-  snow.className = "snow";
-  snow.textContent = "❄";
-  snow.style.left = Math.random() * 100 + "vw";
-  snow.style.fontSize = (7 + Math.random() * 10) + "px";
-  snow.style.animationDuration = (7 + Math.random() * 12) + "s";
-  snow.style.animationDelay = Math.random() * 10 + "s";
+  snow.className = 'snow';
+  snow.textContent = '❄';
+
+  snow.style.left = Math.random() * 100 + 'vw';
+  snow.style.fontSize = (8 + Math.random() * 12) + 'px';
+  snow.style.animationDuration = (8 + Math.random() * 12) + 's';
+  snow.style.animationDelay = (-Math.random() * 15) + 's';
 
   document.body.appendChild(snow);
 }
 
 /* REVEAL MESSAGE */
 
-function showMessage() {
-  const message = document.getElementById("message");
+function revealMessage() {
+  const message = document.getElementById('message');
 
-  message.classList.remove("hidden");
+  message.classList.add('show');
 
-  setTimeout(() => {
-    message.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-  }, 100);
+  message.scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+}
+
+/* CHRISTMAS MELODY */
+
+let audioContext = null;
+let melodyTimer = null;
+let playing = false;
+let noteIndex = 0;
+
+const melody = [
+  [523.25, 0.35],
+  [659.25, 0.35],
+  [783.99, 0.55],
+  [659.25, 0.35],
+  [587.33, 0.35],
+  [698.46, 0.55],
+  [659.25, 0.35],
+  [523.25, 0.65],
+  [440.00, 0.35],
+  [523.25, 0.35],
+  [587.33, 0.65],
+  [523.25, 0.35],
+  [440.00, 0.35],
+  [392.00, 0.65]
+];
+
+function playNote(freq, duration) {
+  if (!audioContext) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = 'sine';
+  oscillator.frequency.value = freq;
+
+  gain.gain.setValueAtTime(
+    0.0001,
+    audioContext.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.08,
+    audioContext.currentTime + 0.04
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    audioContext.currentTime + duration
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + duration);
+}
+
+function toggleMusic() {
+  const button = document.getElementById('musicButton');
+
+  if (!playing) {
+
+    const AudioCtx =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioCtx) {
+      button.textContent = 'Music not supported';
+      return;
+    }
+
+    if (!audioContext) {
+      audioContext = new AudioCtx();
+    }
+
+    audioContext.resume();
+
+    playing = true;
+    button.textContent = 'Ⅱ Pause Christmas Music';
+
+    function nextNote() {
+      if (!playing) return;
+
+      const [freq, duration] = melody[noteIndex];
+
+      playNote(freq, duration);
+
+      noteIndex = (noteIndex + 1) % melody.length;
+
+      melodyTimer = setTimeout(
+        nextNote,
+        duration * 850
+      );
+    }
+
+    nextNote();
+
+  } else {
+
+    playing = false;
+
+    clearTimeout(melodyTimer);
+
+    if (audioContext) {
+      audioContext.suspend();
+    }
+
+    button.textContent = '♫ Play Christmas Music';
+  }
 }
 
 </script>
