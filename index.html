@@ -1,25 +1,509 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A Little Christmas Magic for Arsany</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARSANY | A Little Christmas Magic</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 <style>
-:root{--gold:#e8cb82;--cream:#fff8e9;--green:#0d3028;--deep:#061a18;--muted:#b9c9bd}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 12%,#245d49 0%,#0b2924 48%,#041311 100%);overflow-x:hidden}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:5}.flake{position:absolute;top:-15px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}@keyframes fall{to{transform:translateY(110vh) translateX(35px);opacity:.1}}
-.wrap{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:25px 14px}.card{width:min(720px,100%);text-align:center;padding:clamp(22px,5vw,48px) clamp(18px,5vw,48px);border:1px solid #d9bd7866;border-radius:30px;background:linear-gradient(145deg,#0e342ddd,#071d1add);box-shadow:0 25px 90px #0008,inset 0 0 35px #d6b45b0b;backdrop-filter:blur(8px)}
-.kicker{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}.star{color:var(--gold);font-size:22px;letter-spacing:12px;margin:12px 0}h1{font-size:clamp(38px,8vw,64px);font-weight:400;line-height:1.02;margin:8px 0;color:#fff8e9;text-shadow:0 3px 30px #d5b86a33}h1 span{display:block;color:var(--gold);font-style:italic;font-size:.78em;margin-top:8px}.subtitle{color:#d1dfd4;font-size:16px;line-height:1.7;margin:15px auto 12px;max-width:480px}
-.tree-scene{position:relative;width:min(420px,92vw);margin:18px auto 20px;display:grid;place-items:center;isolation:isolate}.tree-photo-frame{position:relative;width:min(100%,390px);padding:7px;border:1px solid #e8cb82aa;border-radius:20px;background:linear-gradient(145deg,#f5dfaa,#8b642b 45%,#f3d99a);box-shadow:0 18px 45px #0008,0 0 28px #e8cb8230}.tree-photo-frame:before{content:"";position:absolute;inset:13px;border:1px solid #fff0c777;border-radius:13px;pointer-events:none;z-index:1}.tree-photo{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;border-radius:14px}.santa-trigger{width:min(100%,390px);margin:0 auto 4px;display:flex;align-items:center;justify-content:center;gap:12px;position:relative;border:1px solid #f0d997;background:linear-gradient(120deg,#8f1719,#c52c2c 55%,#7c1218);color:#fff8e9;border-radius:20px;padding:13px 16px;cursor:pointer;box-shadow:0 0 0 5px #e9d28a12,0 10px 28px #0005,0 0 28px #e9d28a25;transition:transform .25s,box-shadow .25s;animation:santaGlow 3s ease-in-out infinite}.santa-trigger:hover{transform:translateY(-3px);box-shadow:0 0 0 7px #e9d28a18,0 14px 35px #0006,0 0 38px #e9d28a55}@keyframes santaGlow{50%{box-shadow:0 0 0 7px #e9d28a18,0 10px 32px #0005,0 0 34px #e9d28a45}}.santa-emoji,.reindeer-emoji{font-size:clamp(30px,8vw,43px);line-height:1;filter:drop-shadow(0 3px 5px #0006)}.santa-copy{display:flex;flex-direction:column;gap:5px;text-align:left;flex:1}.santa-copy strong{font: bold 14px Arial,sans-serif;letter-spacing:.02em}.santa-copy small{font:11px Arial,sans-serif;color:#ffe8c9;line-height:1.4}.santa-sparkle{color:#f8dc91;font-size:23px}.cta{margin:10px auto 4px;border:1px solid #f0d997;background:linear-gradient(120deg,#e0c477,#fff0bc);color:#17372c;border-radius:999px;padding:15px 25px;font: bold 13px Arial,sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 0 6px #e9d28a12,0 0 30px #e9d28a35;transition:.25s}.cta:hover{transform:translateY(-3px);box-shadow:0 0 0 8px #e9d28a16,0 0 40px #e9d28a55}.instruction{font:11px Arial,sans-serif;color:#d7d9c9;letter-spacing:.08em;margin:10px 0 0}
-.cta{margin:10px auto 4px;border:1px solid #f0d997;background:linear-gradient(120deg,#e0c477,#fff0bc);color:#17372c;border-radius:999px;padding:15px 25px;font: bold 13px Arial,sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 0 6px #e9d28a12,0 0 30px #e9d28a35;transition:.25s}.cta:hover{transform:translateY(-3px);box-shadow:0 0 0 8px #e9d28a16,0 0 40px #e9d28a55}.instruction{font:11px Arial,sans-serif;color:#d7d9c9;letter-spacing:.08em;margin:10px 0 0}
-.crystal-area{display:none;opacity:0;transform:translateY(18px) scale(.9);transition:opacity .8s,transform .8s;margin:12px auto 0}.crystal-area.show{display:block;opacity:1;transform:translateY(0) scale(1)}.crystal{width:118px;height:118px;margin:10px auto 14px;border-radius:50%;position:relative;display:grid;place-items:center;cursor:pointer;border:1px solid #d8f3f0aa;background:radial-gradient(circle at 32% 25%,#ffffffdd 0 4%,#c9f6f0aa 13%,#7bc8c7a8 38%,#456f8d88 62%,#e9d6ff88 100%);box-shadow:inset -12px -15px 26px #18395b77,inset 10px 10px 24px #ffffff99,0 0 30px #b6e6ef88,0 0 70px #d8c4ff44;animation:float 3.4s ease-in-out infinite}.crystal:before{content:'';position:absolute;inset:13px 18px 48px 18px;border-radius:50%;background:linear-gradient(135deg,#fff9,transparent 70%);transform:rotate(-28deg)}.crystal:after{content:'✧';font-size:48px;color:#fff;text-shadow:0 0 20px #fff,0 0 35px #b9e8ff;z-index:1}@keyframes float{50%{transform:translateY(-8px)}}.crystal-label{font:11px Arial,sans-serif;letter-spacing:.12em;color:#e5e8df;text-transform:uppercase}
-.letter{max-height:0;overflow:hidden;opacity:0;transition:max-height 1.1s ease,opacity .9s ease,margin .8s ease}.letter.open{max-height:560px;opacity:1;margin-top:25px}.letter-inner{border-top:1px solid #d9bd7866;padding-top:24px;color:#f5f0e4;font-size:18px;line-height:1.9}.letter-inner p{margin:10px 0}.signature{color:var(--gold);font-style:italic;margin-top:20px!important}
-.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}.btn{border:1px solid #d9bd78a6;background:#d9bd7812;color:var(--cream);border-radius:999px;padding:12px 18px;font:12px Arial,sans-serif;letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:.25s}.btn:hover{background:#d9bd7830;transform:translateY(-2px)}.btn.primary{background:linear-gradient(120deg,#d9bd78,#f0dda5);color:#15352b;border:0;font-weight:bold}.note{font:11px Arial,sans-serif;color:#9db4a6;line-height:1.6;margin:18px auto 0;max-width:420px}.footer{margin-top:25px;color:#78998a;font:10px Arial,sans-serif;letter-spacing:.2em}
-@media(max-width:420px){.tree-scene{height:340px}.tree-stage{height:335px}.gift-one{left:calc(50% - 100px)}.gift-two{right:calc(50% - 105px)}}
-@media(prefers-reduced-motion:reduce){.flake{display:none}*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-</style></head>
-<body><div id="snow"></div><main class="wrap"><section class="card">
-<div class="kicker">A little Christmas magic, made for you</div><div class="star">✧ ✦ ✧</div>
-<h1>Merry Christmas<span>Arsany</span></h1>
-<p class="subtitle">Some surprises are meant to be discovered. Your little moment of Christmas magic is waiting below.</p>
-<div class="tree-scene" aria-label="Your Christmas tree">
-  <div class="tree-photo-frame"><img class="tree-photo" src="data:image/webp;base64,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
+:root {
+  --gold: #d8b66a;
+  --light-gold: #f5dfa0;
+  --deep: #061b17;
+  --cream: #f5eddb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at center, #123b30 0%, #071e19 55%, #020b09 100%);
+  color: var(--cream);
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+}
+
+/* BACKGROUND CRYSTALS & STARS */
+
+.crystal-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-crystal {
+  position: absolute;
+  width: var(--size);
+  height: calc(var(--size) * 1.15);
+  left: var(--x);
+  top: var(--y);
+
+  clip-path: polygon(
+    50% 0%,
+    93% 25%,
+    93% 75%,
+    50% 100%,
+    7% 75%,
+    7% 25%
+  );
+
+  background: linear-gradient(
+    135deg,
+    #101315 0%,
+    #303538 18%,
+    #080a0b 42%,
+    #202527 65%,
+    #050607 100%
+  );
+
+  opacity: var(--opacity);
+  animation: crystalGlow var(--duration) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+.bg-crystal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(145deg,
+      transparent 0 48%,
+      #aeb5b522 49%,
+      transparent 51%),
+    linear-gradient(35deg,
+      transparent 0 48%,
+      #ffffff18 49%,
+      transparent 51%);
+}
+
+.bg-star {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  color: #f5dfa0;
+  font-size: var(--size);
+  text-shadow:
+    0 0 7px #f5dfa0,
+    0 0 15px #d8b66a;
+  animation: starShine var(--duration) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes crystalGlow {
+  from {
+    opacity: .12;
+    filter: brightness(.7);
+    transform: translateY(0);
+  }
+  to {
+    opacity: .32;
+    filter: brightness(1.3);
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes starShine {
+  0%, 100% {
+    opacity: .25;
+    transform: scale(.75) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25) rotate(15deg);
+  }
+}
+
+/* SNOW */
+
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  pointer-events: none;
+  z-index: 1;
+  animation: snowfall linear infinite;
+  opacity: .8;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) translateX(25px);
+  }
+}
+
+/* MAIN CONTENT */
+
+main {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 760px);
+  min-height: 100vh;
+  margin: auto;
+  padding: 45px 22px 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.top-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 17px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 10vw, 70px);
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--light-gold);
+  text-shadow: 0 0 25px #d8b66a44;
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #d8cba9;
+  margin-top: 8px;
+  margin-bottom: 30px;
+}
+
+/* CHRISTMAS TREE */
+
+.tree-frame {
+  width: min(78vw, 330px);
+  height: 390px;
+  border: 1px solid #d8b66a88;
+  padding: 7px;
+  border-radius: 170px 170px 12px 12px;
+  box-shadow: 0 0 35px #d8b66a22;
+  overflow: hidden;
+  position: relative;
+}
+
+.tree-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 165px 165px 8px 8px;
+}
+
+.intro {
+  margin-top: 24px;
+  color: #d9d0b9;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-style: italic;
+}
+
+.gold-line {
+  width: 75px;
+  height: 1px;
+  background: var(--gold);
+  margin: 22px auto;
+  opacity: .7;
+}
+
+/* SANTA BUTTON */
+
+.santa-button {
+  margin-top: 18px;
+  padding: 15px 25px;
+  border: 1px solid var(--gold);
+  border-radius: 40px;
+  background: linear-gradient(135deg, #173d30, #09221b);
+  color: var(--light-gold);
+  letter-spacing: 1px;
+  font-size: 11px;
+  transition: .3s;
+  box-shadow: 0 0 20px #d8b66a18;
+  cursor: pointer;
+}
+
+.santa-button:hover {
+  background: #214c3a;
+  box-shadow: 0 0 25px #d8b66a44;
+  transform: translateY(-3px);
+}
+
+/* MESSAGE */
+
+.hidden {
+  display: none !important;
+}
+
+#message {
+  width: min(100%, 560px);
+  margin: 35px auto 0;
+  padding: 30px 24px;
+  border: 1px solid #d8b66a77;
+  background: linear-gradient(145deg, #102b22ee, #061610ee);
+  box-shadow: 0 0 40px #0008;
+  animation: appear 1s ease both;
+}
+
+.message-kicker {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.message-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 35px;
+  font-weight: 500;
+  color: var(--light-gold);
+  margin-bottom: 20px;
+}
+
+.message-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  line-height: 1.8;
+  color: #eee5d2;
+}
+
+.signature {
+  margin-top: 25px;
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-style: italic;
+}
+
+.music-link {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 20px;
+  border: 1px solid #d8b66a88;
+  border-radius: 30px;
+  text-decoration: none;
+  color: var(--light-gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.music-link:hover {
+  background: #d8b66a22;
+}
+
+.footer {
+  margin-top: 45px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #a99d7e;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding-top: 35px;
+  }
+
+  .tree-frame {
+    height: 350px;
+  }
+
+  .message-text {
+    font-size: 19px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ALWAYS VISIBLE BACKGROUND -->
+<div class="crystal-background" id="crystalBackground"></div>
+
+<main>
+
+  <div class="top-label">A LITTLE CHRISTMAS MAGIC</div>
+
+  <h1>Merry Christmas</h1>
+
+  <div class="subtitle">A SPECIAL EDITION FOR ARSANY</div>
+
+  <div class="tree-frame">
+    <img src="christmas-tree.jpg" alt="Christmas tree">
+  </div>
+
+  <p class="intro">
+    Some little moments deserve a little magic...
+  </p>
+
+  <div class="gold-line"></div>
+
+  <button class="santa-button" onclick="showMessage()">
+    🎅 A MESSAGE FROM SANTA & HIS REINDEER 🦌
+  </button>
+
+  <div id="message" class="hidden">
+
+    <div class="message-kicker">A NOTE JUST FOR YOU</div>
+
+    <h2 class="message-title">Dear Arsany,</h2>
+
+    <p class="message-text">
+      May this Christmas bring you peaceful moments,
+      beautiful surprises, and countless reasons to smile.
+
+      <br><br>
+
+      I hope the coming days are filled with new adventures,
+      good memories, and little things that make life brighter.
+
+      <br><br>
+
+      Keep believing in yourself, keep dreaming big,
+      and never underestimate how far you can go.
+
+      <br><br>
+
+      Wishing you a season as special as the moments
+      that make it worth remembering.
+    </p>
+
+    <div class="signature">Merry Christmas ✨</div>
+
+    <a class="music-link"
+       href="https://www.youtube.com/results?search_query=Billie+Eilish+Ocean+Eyes"
+       target="_blank"
+       rel="noopener">
+       ♪ A LITTLE MUSIC FOR THE MOMENT
+    </a>
+
+  </div>
+
+  <div class="footer">
+    MADE WITH A LITTLE MAGIC · CHRISTMAS 2027
+  </div>
+
+</main>
+
+<script>
+
+/* CREATE BLACK HEXAGONAL CRYSTALS */
+
+const background = document.getElementById("crystalBackground");
+
+const crystals = [
+  ["5%", "12%", "85px", ".25", "8s", "0s"],
+  ["78%", "8%", "110px", ".22", "10s", "2s"],
+  ["88%", "43%", "75px", ".2", "9s", "1s"],
+  ["8%", "65%", "115px", ".24", "11s", "3s"],
+  ["70%", "78%", "95px", ".2", "8s", "1s"],
+  ["42%", "4%", "65px", ".16", "9s", "2s"],
+  ["25%", "88%", "75px", ".2", "10s", "4s"],
+  ["52%", "55%", "90px", ".12", "12s", "1s"],
+  ["95%", "90%", "65px", ".18", "9s", "2s"],
+  ["3%", "35%", "60px", ".2", "10s", "3s"]
+];
+
+crystals.forEach(c => {
+  const crystal = document.createElement("div");
+  crystal.className = "bg-crystal";
+
+  crystal.style.setProperty("--x", c[0]);
+  crystal.style.setProperty("--y", c[1]);
+  crystal.style.setProperty("--size", c[2]);
+  crystal.style.setProperty("--opacity", c[3]);
+  crystal.style.setProperty("--duration", c[4]);
+  crystal.style.setProperty("--delay", c[5]);
+
+  background.appendChild(crystal);
+});
+
+/* CREATE GOLDEN STARS */
+
+const starPositions = [
+  ["15%", "20%", "20px"],
+  ["85%", "20%", "17px"],
+  ["72%", "35%", "23px"],
+  ["20%", "52%", "16px"],
+  ["92%", "68%", "20px"],
+  ["45%", "80%", "18px"],
+  ["8%", "88%", "22px"],
+  ["58%", "18%", "15px"],
+  ["35%", "35%", "17px"],
+  ["80%", "90%", "21px"],
+  ["48%", "65%", "19px"],
+  ["10%", "40%", "14px"],
+  ["65%", "55%", "18px"],
+  ["30%", "10%", "16px"],
+  ["90%", "10%", "19px"]
+];
+
+starPositions.forEach((s, i) => {
+  const star = document.createElement("span");
+  star.className = "bg-star";
+  star.textContent = "⭐";
+
+  star.style.setProperty("--x", s[0]);
+  star.style.setProperty("--y", s[1]);
+  star.style.setProperty("--size", s[2]);
+  star.style.setProperty("--duration", (2 + Math.random() * 3) + "s");
+  star.style.setProperty("--delay", (i * .3) + "s");
+
+  background.appendChild(star);
+});
+
+/* SNOWFALL */
+
+for (let i = 0; i < 35; i++) {
+  const snow = document.createElement("span");
+
+  snow.className = "snow";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (7 + Math.random() * 10) + "px";
+  snow.style.animationDuration = (7 + Math.random() * 12) + "s";
+  snow.style.animationDelay = Math.random() * 10 + "s";
+
+  document.body.appendChild(snow);
+}
+
+/* REVEAL MESSAGE */
+
+function showMessage() {
+  const message = document.getElementById("message");
+
+  message.classList.remove("hidden");
+
+  setTimeout(() => {
+    message.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }, 100);
+}
+
+</script>
+
+</body>
+</html>
