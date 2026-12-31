@@ -4,28 +4,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Christmas Magic</title>
+<title>ARSANY | Christmas 2027</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --gold: #d8b875;
-  --cream: #f5eee1;
+  --gold: #d9bb7b;
+  --light-gold: #f3dfae;
+  --cream: #f8f1e5;
+  --night: #080c14;
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 html { scroll-behavior: smooth; }
 
 body {
   background:
-    radial-gradient(ellipse at 50% 0%, #182334 0%, #0b111b 45%, #070a10 100%);
+    radial-gradient(ellipse at 50% 15%, #1a2534 0%, #0b111b 48%, #05080e 100%);
   color: var(--cream);
   font-family: 'Montserrat', sans-serif;
   overflow-x: hidden;
@@ -39,57 +41,47 @@ body {
   overflow: hidden;
 }
 
-/* Stars: few and widely spaced */
 .star {
   position: absolute;
-  color: #e6d4a7;
+  color: #e8d7ac;
   font-size: 13px;
-  opacity: .6;
+  opacity: .55;
   animation: twinkle 4s ease-in-out infinite;
 }
 
 @keyframes twinkle {
-  0%, 100% { opacity: .25; transform: scale(.8); }
+  0%,100% { opacity: .2; transform: scale(.8); }
   50% { opacity: .85; transform: scale(1.15); }
 }
 
-/* Dark crystal shapes */
+/* Dark crystal accents */
 .crystal {
   position: fixed;
-  width: 100px;
-  height: 100px;
-  background: rgba(0,0,0,.35);
+  width: 110px;
+  height: 110px;
+  background: rgba(0,0,0,.3);
   border: 1px solid rgba(205,215,230,.12);
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
   pointer-events: none;
   z-index: 0;
 }
 
-.crystal.one {
-  top: 20%;
-  left: -55px;
-}
-
-.crystal.two {
-  bottom: 15%;
-  right: -55px;
-  width: 130px;
-  height: 130px;
-}
+.crystal.one { top: 22%; left: -60px; }
+.crystal.two { bottom: 12%; right: -60px; width: 135px; height: 135px; }
 
 .crystal::after {
   content: "";
   position: absolute;
   inset: 15px;
   border: 1px solid rgba(205,215,230,.10);
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
 }
 
 .snow {
   position: fixed;
   top: -20px;
   color: white;
-  opacity: .5;
+  opacity: .45;
   pointer-events: none;
   z-index: 5;
   animation: snowfall linear infinite;
@@ -105,18 +97,18 @@ header, main, footer {
 }
 
 header {
-  padding: 25px 7%;
+  padding: 23px 7%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   border-bottom: 1px solid rgba(255,255,255,.07);
 }
 
 .logo {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 22px;
-  letter-spacing: 3px;
   color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 21px;
 }
 
 .music-btn {
@@ -126,211 +118,262 @@ header {
   padding: 10px 17px;
   border-radius: 30px;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 1px;
 }
 
+/* Opening */
 .hero {
-  min-height: 680px;
-  padding: 70px 7% 90px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  min-height: 650px;
+  padding: 95px 20px 55px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 55px;
-  max-width: 1250px;
-  margin: auto;
 }
 
 .eyebrow {
   color: var(--gold);
-  letter-spacing: 5px;
   font-size: 10px;
+  letter-spacing: 5px;
   text-transform: uppercase;
-  margin-bottom: 22px;
+  margin-bottom: 23px;
 }
 
-h1 {
+.hero h1 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(55px, 7vw, 94px);
+  font-size: clamp(58px, 11vw, 105px);
+  line-height: .9;
   font-weight: 500;
-  line-height: .95;
+  letter-spacing: 1px;
 }
 
-h1 span {
-  color: var(--gold);
+.hero h1 span {
+  display: block;
+  color: var(--light-gold);
   font-style: italic;
 }
 
-.hero-text p {
-  color: #b8bec8;
-  font-size: 13px;
-  line-height: 2.1;
-  max-width: 410px;
-  margin: 27px 0 32px;
+.name {
+  margin-top: 24px;
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(27px, 5vw, 43px);
+  letter-spacing: 9px;
+  font-weight: 500;
 }
 
-.gold-line {
-  width: 65px;
+.gold-divider {
+  width: 75px;
   height: 1px;
   background: var(--gold);
-  margin: 25px 0;
-}
-
-.hero-image-wrap {
-  max-width: 440px;
-  width: 100%;
-  margin: auto;
-  padding: 12px;
-  border: 1px solid rgba(216,184,117,.45);
-  background: rgba(255,255,255,.025);
-  box-shadow: 0 25px 80px rgba(0,0,0,.5);
+  margin: 30px auto;
   position: relative;
 }
 
-.hero-image-wrap::before {
+.gold-divider::after {
   content: "✧";
   position: absolute;
-  top: -25px;
-  right: -18px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  background: #101722;
+  padding: 0 10px;
   color: var(--gold);
-  font-size: 35px;
 }
 
-.hero-image-wrap img {
-  display: block;
-  width: 100%;
-  height: 540px;
-  object-fit: cover;
-  object-position: center;
+.year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(85px, 18vw, 155px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 8px;
+  background: linear-gradient(
+    180deg,
+    #fff1c8 5%,
+    #e2c17c 45%,
+    #98733c 85%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 12px 45px rgba(216,184,117,.13);
 }
 
-.section {
-  padding: 100px 7%;
+.year-caption {
+  color: #aeb5c0;
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-top: 13px;
+}
+
+/* Tree */
+.tree-section {
+  padding: 45px 7% 100px;
   text-align: center;
+}
+
+.section-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 16px;
 }
 
 .section-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(42px, 6vw, 65px);
+  font-size: clamp(40px, 7vw, 65px);
   font-weight: 500;
-  margin-bottom: 14px;
-}
-
-.section-subtitle {
-  color: #a8a8a8;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 45px;
+  margin-bottom: 35px;
 }
 
 .tree-card {
-  max-width: 800px;
+  max-width: 780px;
   margin: auto;
-  padding: 15px;
-  border: 1px solid rgba(216,184,117,.35);
+  padding: 13px;
+  border: 1px solid rgba(216,184,117,.4);
   background: rgba(255,255,255,.025);
-  box-shadow: 0 20px 70px rgba(0,0,0,.4);
+  box-shadow: 0 25px 80px rgba(0,0,0,.45);
 }
 
 .tree-card img {
   width: 100%;
-  max-height: 560px;
+  height: auto;
+  max-height: 650px;
   object-fit: contain;
   display: block;
   background: #11151c;
 }
 
 .tree-caption {
-  padding: 24px 10px 12px;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 26px;
+  padding: 23px 10px 12px;
   color: var(--gold);
-}
-
-.message-section {
-  padding: 95px 20px 110px;
-  text-align: center;
-  background: linear-gradient(180deg, transparent, rgba(21,30,43,.65), transparent);
-}
-
-.message-section h2 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 48px;
-  font-weight: 500;
-  margin-bottom: 18px;
+  font-size: 27px;
 }
 
-.message-section p {
+/* Santa surprise */
+.surprise-section {
+  padding: 80px 20px 110px;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(20,29,42,.7),
+    transparent
+  );
+}
+
+.surprise-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 7vw, 58px);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.surprise-section p {
   color: #aeb6c2;
   font-size: 12px;
   line-height: 2;
 }
 
-.reveal-btn {
-  margin-top: 30px;
-  padding: 14px 30px;
-  background: transparent;
-  color: var(--gold);
-  border: 1px solid var(--gold);
-  letter-spacing: 2px;
-  font-size: 10px;
+.santa-button {
+  display: block;
+  width: 155px;
+  height: 155px;
+  margin: 38px auto 15px;
+  padding: 8px;
+  border: 1px solid rgba(216,184,117,.7);
+  border-radius: 50%;
+  background: rgba(255,255,255,.035);
   cursor: pointer;
-  transition: .3s;
+  box-shadow: 0 0 35px rgba(216,184,117,.09);
+  transition: .35s;
+  overflow: hidden;
 }
 
-.reveal-btn:hover {
-  background: var(--gold);
-  color: #10131a;
+.santa-button:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 45px rgba(216,184,117,.25);
 }
 
-.hidden-message {
+.santa-button img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.tap-hint {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 18px;
+}
+
+.secret-message {
   display: none;
-  max-width: 500px;
-  margin: 30px auto 0;
-  padding: 25px;
-  border: 1px solid rgba(216,184,117,.3);
-  color: var(--cream);
+  max-width: 540px;
+  margin: 32px auto 0;
+  padding: 28px;
+  border: 1px solid rgba(216,184,117,.35);
+  background: rgba(255,255,255,.025);
   font-family: 'Cormorant Garamond', serif;
-  font-size: 24px;
+  font-size: 25px;
   line-height: 1.7;
+  color: var(--cream);
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Music */
+.music-section {
+  text-align: center;
+  padding: 50px 20px 90px;
+}
+
+.music-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 500;
+  margin-bottom: 13px;
+}
+
+.music-section p {
+  color: #aeb6c2;
+  font-size: 11px;
+  line-height: 2;
+}
+
+.ocean-link {
+  display: inline-block;
+  margin-top: 23px;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(216,184,117,.5);
+  padding-bottom: 5px;
+  font-size: 11px;
+  letter-spacing: 1px;
 }
 
 footer {
   text-align: center;
-  padding: 35px 15px;
+  padding: 32px 15px;
   border-top: 1px solid rgba(255,255,255,.07);
-  color: #818895;
+  color: #858d99;
   font-size: 9px;
   letter-spacing: 4px;
 }
 
-@media(max-width: 760px) {
-  header { padding: 22px 5%; }
-
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 65px 7% 70px;
-    gap: 45px;
-    text-align: center;
-  }
-
-  .hero-text p {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .gold-line { margin: 25px auto; }
-
-  .hero-image-wrap { max-width: 370px; }
-
-  .hero-image-wrap img {
-    height: auto;
-    max-height: 520px;
-    object-fit: contain;
-  }
-
-  .section { padding: 75px 6%; }
-  .message-section h2 { font-size: 40px; }
+@media(max-width: 650px) {
+  header { padding: 20px 5%; }
+  .hero { padding-top: 85px; min-height: auto; }
+  .tree-section { padding: 35px 6% 75px; }
+  .santa-button { width: 140px; height: 140px; }
 }
 </style>
 </head>
@@ -349,84 +392,105 @@ footer {
 <main>
 
   <section class="hero">
-    <div class="hero-text">
-      <div class="eyebrow">A season of wonder</div>
-      <h1>Merry<br><span>Christmas</span></h1>
-      <div class="gold-line"></div>
-      <p>
-        A little sparkle, a little magic, and a world
-        filled with warm wishes. May this Christmas
-        bring beautiful moments and unforgettable memories.
-      </p>
-      <div class="eyebrow">December • 2026</div>
-    </div>
+    <div class="eyebrow">A new chapter begins</div>
 
-    <div class="hero-image-wrap">
-      <img
-        src="Wallpapers natal _ Fotos de feliz natal_ Gif feliz natal(JPG).jpg"
-        alt="Santa Claus and reindeer">
-    </div>
+    <h1>
+      Merry
+      <span>Christmas</span>
+    </h1>
+
+    <div class="name">ARSANY</div>
+
+    <div class="gold-divider"></div>
+
+    <div class="year">2027</div>
+    <div class="year-caption">A NEW YEAR • A NEW BEGINNING</div>
   </section>
 
-  <section class="section">
-    <div class="eyebrow">The magic of Christmas</div>
-    <h2 class="section-title">A Christmas Wonderland</h2>
-    <p class="section-subtitle">LIGHTS • GIFTS • LITTLE MIRACLES</p>
+  <section class="tree-section">
+    <div class="section-label">THE MAGIC OF THE SEASON</div>
+    <h2 class="section-title">Christmas Wonderland</h2>
 
     <div class="tree-card">
       <img
         src="Ucapan hari natal _ Dekorasi natal_ Undangan(JPG).jpg"
-        alt="Christmas tree">
+        alt="Christmas tree and decorations">
       <div class="tree-caption">
         May your days be merry and bright ✧
       </div>
     </div>
   </section>
 
-  <section class="message-section">
-    <div class="eyebrow">A little something for you</div>
+  <section class="surprise-section">
+    <div class="section-label">A LITTLE CHRISTMAS SECRET</div>
     <h2>A Special Surprise</h2>
-    <p>Some wishes are meant to be discovered...</p>
+    <p>Santa has something waiting for you...</p>
 
-    <button class="reveal-btn" onclick="revealMessage()">
-      OPEN YOUR SURPRISE
+    <button class="santa-button" id="santaButton"
+      aria-label="Open your Christmas surprise">
+      <img
+        src="Wallpapers natal _ Fotos de feliz natal_ Gif feliz natal(JPG).jpg"
+        alt="Santa Claus and reindeer">
     </button>
 
-    <div class="hidden-message" id="secretMessage">
-      May life always surprise you with beautiful things,
-      unexpected happiness, and reasons to smile.
-      Keep chasing every dream. ✨
+    <div class="tap-hint">✧ TAP SANTA TO OPEN ✧</div>
+
+    <div class="secret-message" id="secretMessage">
+      May 2027 bring you closer to every dream
+      you've been chasing.
+
+      May you find new adventures, unexpected
+      happiness, and countless reasons to smile.
+
+      Keep believing in yourself.
+      The best chapters are still ahead. ✨
     </div>
+  </section>
+
+  <section class="music-section">
+    <div class="section-label">A SOUNDTRACK FOR THE SEASON</div>
+    <h2>Little Moments, Beautiful Memories</h2>
+    <p>
+      Let a little music make this Christmas feel special.
+      <br>
+      Press the music button above to hear the melody.
+    </p>
+
+    <a class="ocean-link"
+       href="https://www.youtube.com/results?search_query=Billie+Eilish+Ocean+Eyes+official"
+       target="_blank" rel="noopener">
+       LISTEN TO OCEAN EYES — BILLIE EILISH ♫
+    </a>
   </section>
 
 </main>
 
 <footer>
-  MADE WITH A LITTLE CHRISTMAS MAGIC • 2026
+  ARSANY • CHRISTMAS 2027 • MADE WITH CARE
 </footer>
 
 <script>
-/* A few spaced stars */
+/* Sparse stars */
 const sky = document.getElementById("sky");
 
-const starPositions = [
-  [8, 14], [23, 8], [43, 17], [67, 9],
-  [88, 20], [15, 39], [78, 43], [94, 58],
-  [34, 66], [7, 78], [60, 83], [86, 91]
+const positions = [
+  [8, 12], [25, 8], [47, 17], [73, 10],
+  [91, 24], [14, 42], [82, 48], [94, 69],
+  [35, 73], [7, 84], [62, 88], [52, 38]
 ];
 
-starPositions.forEach((pos, index) => {
+positions.forEach((pos, i) => {
   const star = document.createElement("span");
   star.className = "star";
   star.textContent = "⭐";
   star.style.left = pos[0] + "%";
   star.style.top = pos[1] + "%";
-  star.style.animationDelay = (index * .4) + "s";
+  star.style.animationDelay = (i * .35) + "s";
   sky.appendChild(star);
 });
 
 /* Gentle snowfall */
-for (let i = 0; i < 22; i++) {
+for (let i = 0; i < 20; i++) {
   const snow = document.createElement("div");
   snow.className = "snow";
   snow.textContent = "❄";
@@ -437,57 +501,71 @@ for (let i = 0; i < 22; i++) {
   document.body.appendChild(snow);
 }
 
-/* Surprise message */
-function revealMessage() {
-  const message = document.getElementById("secretMessage");
-  message.style.display = "block";
-  message.scrollIntoView({ behavior: "smooth", block: "center" });
-}
+/* Santa opens the message */
+const santaButton = document.getElementById("santaButton");
+const secretMessage = document.getElementById("secretMessage");
 
-/* Original simple festive melody */
-let audioContext;
+santaButton.addEventListener("click", () => {
+  const isOpen = secretMessage.style.display === "block";
+  secretMessage.style.display = isOpen ? "none" : "block";
+
+  if (!isOpen) {
+    secretMessage.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+});
+
+/* Original synthesized Christmas melody */
+let audioContext = null;
 let musicPlaying = false;
-let melodyTimer;
+let melodyTimer = null;
+let noteIndex = 0;
 
-function playNote(freq, start, duration, volume = 0.045) {
+const melody = [
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 698.46, 880, 698.46,
+  523.25, 659.25, 783.99, 1046.5,
+  880, 783.99, 659.25, 523.25
+];
+
+function playNote(frequency, startTime, duration) {
   const oscillator = audioContext.createOscillator();
   const gain = audioContext.createGain();
 
   oscillator.type = "sine";
-  oscillator.frequency.value = freq;
+  oscillator.frequency.value = frequency;
 
-  gain.gain.setValueAtTime(0, start);
-  gain.gain.linearRampToValueAtTime(volume, start + 0.03);
-  gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+  gain.gain.setValueAtTime(0.001, startTime);
+  gain.gain.linearRampToValueAtTime(0.045, startTime + 0.04);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001, startTime + duration
+  );
 
   oscillator.connect(gain);
   gain.connect(audioContext.destination);
 
-  oscillator.start(start);
-  oscillator.stop(start + duration);
+  oscillator.start(startTime);
+  oscillator.stop(startTime + duration);
 }
 
-const notes = [
-  523.25, 659.25, 783.99, 659.25,
-  587.33, 698.46, 880, 698.46,
-  523.25, 659.25, 783.99, 1046.5
-];
+function playMelodyNote() {
+  if (!musicPlaying) return;
 
-function startMelody() {
-  let index = 0;
+  const now = audioContext.currentTime;
+  playNote(melody[noteIndex], now, 0.55);
 
-  melodyTimer = setInterval(() => {
-    if (!musicPlaying) return;
-
-    const now = audioContext.currentTime;
-    playNote(notes[index % notes.length], now, 0.8);
-    index++;
-  }, 650);
+  noteIndex = (noteIndex + 1) % melody.length;
 }
 
-document.getElementById("musicButton").addEventListener("click", async () => {
+async function toggleMusic() {
+  const button = document.getElementById("musicButton");
+
   if (!audioContext) {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    audioContext = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
   }
 
   if (audioContext.state === "suspended") {
@@ -497,13 +575,17 @@ document.getElementById("musicButton").addEventListener("click", async () => {
   musicPlaying = !musicPlaying;
 
   if (musicPlaying) {
-    document.getElementById("musicButton").textContent = "♫ MUSIC ON";
-    startMelody();
+    button.textContent = "♫ MUSIC ON";
+    playMelodyNote();
+    melodyTimer = setInterval(playMelodyNote, 650);
   } else {
+    button.textContent = "♫ PLAY MUSIC";
     clearInterval(melodyTimer);
-    document.getElementById("musicButton").textContent = "♫ PLAY MUSIC";
   }
-});
+}
+
+document.getElementById("musicButton")
+  .addEventListener("click", toggleMusic);
 </script>
 
 </body>
